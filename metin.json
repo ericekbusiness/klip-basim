@@ -1,0 +1,218 @@
+{
+  "_not": "Klip Fabrikası — yeni kanallar için 7 ÜRETİM örneği (ekip, 3 Ara 2026). 'ses' = seslendirilen metin (yabancı adlar okunuşuyla), 'harita' = altyazıda düzeltilecek kelimeler (küçük harf, noktalamasız okunuş → doğru yazım). Bilgiler 3 Ara'da kaynaktan doğrulandı (NASA, HISTORY, CNBC, GitHub API). 09 ve 10 KURGU (künyede yazar).",
+  "kanallar": [
+    {
+      "id": "06-bunu-biliyor-muydun",
+      "kanal": "Bunu Biliyor muydun?",
+      "kanca": "3 ŞAŞIRTICI BİLGİ",
+      "kunye": "Bunu Biliyor muydun?",
+      "ses_adi": "female_2",
+      "duygu": "mutlu",
+      "muzik": "merak",
+      "ses": "Bunu biliyor muydun? Ahtapotun tam üç kalbi var. İkisi solungaçlara kan pompalıyor, üçüncüsü bütün vücuda. Üstelik kanı kırmızı değil, mavi! İkinci bilgi: bal bozulmaz. Arkeologlar Mısır mezarlarında binlerce yıllık bal buldu ve bal hâlâ yenebilir durumdaydı. Son bilgi: Eyfel Kulesi yazın uzar! Sıcakta demir genleşir ve kule on beş santime kadar uzayabilir. Kışın ise yeniden kısalır. Bu üç bilgiden hangisini biliyordun? Yorumlara yaz, daha fazlası için takip et!",
+      "sahneler": [
+        "ahtapot|tahtapot",
+        "bal",
+        "eyfel",
+        "hangisini"
+      ],
+      "harita": {
+        "tahtapot'un": "Ahtapotun",
+        "tahtapotun": "Ahtapotun",
+        "hala": "hâlâ"
+      }
+    },
+    {
+      "id": "07-tarihte-bugun",
+      "kanal": "Tarihte Bugün",
+      "kanca": "İLK SMS NE YAZIYORDU?",
+      "kunye": "Tarihte Bugün · 3 Aralık",
+      "ses_adi": "male_3",
+      "duygu": null,
+      "muzik": "tarih",
+      "ses": "Tarihte bugün: üç Aralık bin dokuz yüz doksan iki. Yirmi iki yaşındaki mühendis Nil Papvörs, bilgisayarından dünyanın ilk kısa mesajını gönderdi. Mesajda yalnızca iki kelime vardı: Meri Krismıs. Yani mutlu Noeller. Mesaj, bir Noel partisinde olan Vodafon yöneticisi Riçırd Carvis'in telefonuna düştü. Ama Carvis cevap veremedi, çünkü o yıllarda telefondan mesaj yazılamıyordu, mesaj yalnızca alınabiliyordu. Bugün her gün milyarlarca mesaj gönderiyoruz. Hepsi bu iki kelimeyle başladı. Tarihte bugün ne oldu öğrenmek için takip et!",
+      "sahneler": [
+        "papvörs|popworth|papworth|neil|nil",
+        "krismıs|christmas|merry|meri",
+        "carvis|jarvis",
+        "milyarlarca"
+      ],
+      "harita": {
+        "papvörs": "Papworth",
+        "papvorsun": "Papworth'ün",
+        "nil": "Neil",
+        "meri": "Merry",
+        "krismıs": "Christmas",
+        "krismis": "Christmas",
+        "vodafon": "Vodafone",
+        "riçırd": "Richard",
+        "ricird": "Richard",
+        "carvis": "Jarvis",
+        "carvis'in": "Jarvis'in",
+        "popworth": "Papworth"
+      }
+    },
+    {
+      "id": "08-yapay-zeka-gundemi",
+      "kanal": "Yapay Zekâ Gündemi",
+      "kanca": "BU HAFTA YAPAY ZEKÂDA NE VAR?",
+      "kunye": "Yapay Zekâ Gündemi",
+      "ses_adi": "male_3",
+      "duygu": null,
+      "muzik": "tekno",
+      "ses": "Yapay zekâda bu hafta öne çıkan üç açık kaynak proje. Bir: ef ef em peg skil. Yapay zekâ ajanlarına video düzenleme yeteneği veriyor: kesme, altyazı, ses ayarı. Hepsi senin bilgisayarında, bulut yok. İki: Alibaba'nın açık kod inceleme aracı. Yazılan kodu satır satır inceleyip hataları ve güvenlik açıklarını yakalıyor. Üç: en eyt en'in nod adlı kişisel ajanı. Kendi bilgisayarı var; faturaları takip ediyor, abonelikleri iptal ediyor ve bir şey yapmadan önce sana soruyor. Üçü de ücretsiz ve açık kaynak. Her hafta yapay zekâ gündemi için takip et!",
+      "sahneler": [
+        "skil|packskill|ffm|ffmpeg",
+        "alibaba",
+        "nod|node",
+        "ücretsiz"
+      ],
+      "harita": {
+        "skil": "skill",
+        "skill": "skill",
+        "eyt": "8",
+        "ef ef em peg": "FFmpeg",
+        "ef ef em peg skil": "FFmpeg Skill",
+        "en eyt en": "n8n",
+        "en eyt en in": "n8n’in",
+        "ffm packskill": "FFmpeg Skill",
+        "packskill": "Skill",
+        "node": "nod",
+        "zekada": "zekâda",
+        "zeka": "zekâ"
+      }
+    },
+    {
+      "id": "09-gizem-ve-korku",
+      "kanal": "Gece Hikâyeleri",
+      "kanca": "GECE 03:17'DE ANNEM ARADI",
+      "kunye": "Gece Hikâyeleri · kurgu",
+      "ses_adi": "male_2",
+      "duygu": null,
+      "muzik": "korku",
+      "ses": "Saat gece üçü on yedi geçiyordu. Annem aradı, telefonu açtım. Hiç konuşmadı, sadece nefes sesi geliyordu. Kapattım. Bir dakika sonra yine aradı. Bu sefer fısıldadı: Kapıyı açma. Gözüm kapıya gitti. Zil çalmadı ama kapının altından bir gölge geçti. Hemen annemi geri aradım. Uykulu bir sesle açtı: Oğlum, gecenin bu saatinde ne oldu? Ona söyledim, beni iki kere aradın. Sustu. Sonra şöyle dedi: Telefonum akşamdan beri kapalı. Kapının önündeki gölge hâlâ orada. Devamı için takip et.",
+      "sahneler": [
+        "nefes",
+        "fısıldadı",
+        "gölge",
+        "kapalı"
+      ],
+      "harita": {
+        "kere aradım": "kere aradın",
+        "hala": "hâlâ"
+      }
+    },
+    {
+      "id": "10-itiraf-hikayeleri",
+      "kanal": "İtiraf Odası",
+      "kanca": "BABAM 6 AY BOYUNCA SAHTE İŞE GİTTİ",
+      "kunye": "İtiraf Odası · kurgu",
+      "ses_adi": "female_3",
+      "duygu": "sakin",
+      "muzik": "itiraf",
+      "ses": "Babam altı ay boyunca her sabah takım elbisesini giyip işe gitti. Ama ortada bir iş yoktu. Bunu bir salı sabahı öğrendim. Okulu kırmıştım, parkın önünden geçerken onu gördüm. Bir bankta oturuyordu, çantası dizlerinde, gözü saatteydi. Öğlene kadar izledim, hiç kalkmadı. Akşam eve geldi, anneme sarıldı: Bugün çok yoğundu, dedi. Ben hiçbir şey söylemedim. Ertesi hafta bir kafede yarı zamanlı işe girdim. Her cuma kazandığımı gizlice cüzdanına koydum. Babam hiç sormadı. Ben de hiç anlatmadım. Aylar böyle geçti. Geçen ay yeni bir işe başladı. İlk maaşını aldığı akşam odama geldi ve bana bir zarf uzattı. İçinde benim koyduğum paraların hepsi vardı. Tek bir lirasına dokunmamış, hepsini saklamış. Zarfın üstünde tek bir cümle vardı: Sen olmasaydın dayanamazdım, kızım. Hâlâ ağlamadan anlatamıyorum. Sen olsan ne yapardın? Yorumlara yaz.",
+      "sahneler": [
+        "parkın|park",
+        "akşam|aksam",
+        "kafede|kafe",
+        "cüzdanına|cüzdan|cuzdan",
+        "zarf",
+        "cümle|cumle",
+        "yorumlara|sen olsan"
+      ],
+      "harita": {
+        "hala": "hâlâ",
+        "part": "yarı"
+      }
+    },
+    {
+      "id": "11-para-ve-girisim",
+      "kanal": "Para ve Girişim",
+      "kanca": "AIRBNB'Yİ MISIR GEVREĞİ KURTARDI",
+      "kunye": "Para ve Girişim",
+      "ses_adi": "male_2",
+      "duygu": null,
+      "muzik": "para",
+      "ses": "İki bin sekiz yılı. Er bi en bi'nin kurucuları borç içinde, kimse onlara yatırım yapmıyor. Ne yaptılar? Mısır gevreği sattılar! Amerika'daki seçimin iki adayı adına kutular tasarladılar ve tanesini kırk dolardan sattılar. Bu kutulardan yaklaşık otuz bin dolar kazandılar ve borçlarını ödediler. Asıl önemlisi, yatırımcı Pol Greyım bu kutuyu görünce fikrini değiştirdi ve onları Vay Kombineytır'a aldı. Bugün Er bi en bi dünyanın en büyük konaklama platformlarından biri. Ders şu: vazgeçmeyen kazanır. Daha fazla girişim hikâyesi için takip et!",
+      "sahneler": [
+        "borç",
+        "gevreği|gevveyi|gevreyi|mısır",
+        "otuz|30",
+        "greyım|greene|graham|paul|pol",
+        "bugün"
+      ],
+      "harita": {
+        "pol": "Paul",
+        "greyım": "Graham",
+        "greyim": "Graham",
+        "vay": "Y",
+        "kombineytır'a": "Combinator'a",
+        "kombineytıra": "Combinator'a",
+        "er bi en bi": "Airbnb",
+        "er bi en bi nin": "Airbnb’nin",
+        "er bi en bi'nin": "Airbnb’nin",
+        "mısır gevveyi": "Mısır gevreği",
+        "gevveyi": "gevreği",
+        "greene": "Graham",
+        "hikayesi": "hikâyesi",
+        "cevri'yi": "gevreği",
+        "cevriyi": "gevreği",
+        "gevreyi": "gevreği"
+      }
+    },
+    {
+      "id": "12-uzay-ve-bilim",
+      "kanal": "Uzay ve Bilim",
+      "kanca": "UZAYDA TÜRKÇE BİR SELAM VAR",
+      "kunye": "Uzay ve Bilim · görsel: NASA",
+      "ses_adi": "female_1",
+      "duygu": null,
+      "muzik": "uzay",
+      "ses": "Bin dokuz yüz yetmiş yedide uzaya iki araç gönderildi: Voyacır bir ve Voyacır iki. İkisinin içinde de altın kaplı bir plak var. Bu plak, uzaylılar bulursa diye Dünya'yı anlatıyor. İçinde elli beş dilde selam, Dünya'dan sesler ve müzikler var. Ve en güzeli: bu selamlardan biri Türkçe! Şöyle diyor: Sayın Türkçe bilen arkadaşlarımız, sabah şerifleriniz hayrolsun. Yani Türkçe bir selam şu an yıldızlar arası uzayda, bilinmeyene doğru yol alıyor. Uzay ve bilim için takip et!",
+      "sahneler": [
+        "voyacır|voyager",
+        "plak",
+        "elli|55",
+        "türkçe",
+        "yıldızlar"
+      ],
+      "harita": {
+        "voyacır": "Voyager",
+        "voyacir": "Voyager"
+      }
+    },
+    {
+      "id": "19-anadolu-rivayetleri",
+      "kanal": "Anadolu Rivayetleri",
+      "kanca": "LOHUSAYI NEDEN 40 GÜN YALNIZ BIRAKMAZLARDI?",
+      "kunye": "Anadolu Rivayetleri · halk anlatısı",
+      "ses_adi": "male_2",
+      "duygu": null,
+      "muzik": "rivayet",
+      "ses": "Anadolu'da yeni doğum yapmış bir kadın, kırk gün boyunca bir an bile yalnız bırakılmazdı. Başucuna kırmızı bir kurdele bağlanır, yastığının altına bir iğne saklanırdı. Neden mi? Rivayete göre lohusaları gece yarısı Al Karısı ziyaret edermiş. Uzun saçlı, ayakları ters dönük bir kadın. Karda izini görenler, onun evden uzaklaştığını sanırmış. Lohusanın ciğerini çalıp en yakın dereye götürür, ciğeri suda yıkarsa kadın bir daha uyanmazmış. Ama Al Karısı demirden korkarmış. Anlatılana göre bir köylü, onun yakasına gizlice bir iğne batırmış. Al Karısı yıllarca o evde sessizce hizmetçilik yapmış. Ta ki bir gün evin çocuğu o iğneyi çekip çıkarana kadar. O gece köyde bir çığlık duyulmuş. Sizin köyünüzde de anlatılır mıydı? Yorumlara yaz.",
+      "sahneler": [
+        "kırmızı|kirmizi",
+        "rivayete",
+        "karda",
+        "ciğerini|ciğer|cigerini",
+        "demirden|demir",
+        "köylü|koylu",
+        "yıllarca|yillarca",
+        "çocuğu|cocugu",
+        "köyde|koyde",
+        "sizin"
+      ],
+      "harita": {
+        "al karısı": "Al Karısı",
+        "karısı": "Karısı",
+        "karısı'nın": "Karısı'nın",
+        "lohusa": "lohusa",
+        "loğusaları": "lohusaları",
+        "loğusan'ın": "lohusanın",
+        "loğusanın": "lohusanın",
+        "loğusa": "lohusa",
+        "lohusan": "lohusanın"
+      }
+    }
+  ]
+}

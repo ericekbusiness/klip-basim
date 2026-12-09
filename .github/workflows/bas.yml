@@ -1,0 +1,185 @@
+# Basım — kısa dikey videolar (1080×1920, 30 fps): 2B "Hat" ve 3D Low-Poly "Uretim3D" (Remotion).
+# İş, "is/<ek>" dalı olarak gelir (is/is.json + is/hat/*.props.json + is/ses/*.flac + is/muzik/*.flac; biçim: basim/plan.py).
+#   plan   → girdileri doğrular, flac → wav, basım matrisini çıkarır
+#   bas    → 3D: kare aralıkları paralel (--gl=swangle) + ayrı ses işi · 2B: tek iş
+#   bitir  → birleştir, ses −14 LUFS, ≤ 12 MB, 4 kare → "is-<ek>" sürümü (release) · hepsi basıldıysa dal silinir
+# Elle yeniden koşturmak: gh workflow run bas.yml --ref is/<ek>
+name: Basım
+
+on:
+  push:
+    branches: ['is/**']
+  workflow_dispatch:
+
+concurrency:
+  group: bas-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: '1'
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      ek: ${{ steps.plan.outputs.ek }}
+      isler: ${{ steps.plan.outputs.isler }}
+      videolar: ${{ steps.plan.outputs.videolar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: apt paket önbelleği
+        uses: actions/cache@v4
+        with:
+          path: ~/apt-arsiv
+          key: apt-${{ runner.os }}-ffmpeg-v1
+      - name: ffmpeg
+        timeout-minutes: 10
+        run: bash basim/ffmpeg.sh
+      - name: Plan + girdiler
+        id: plan
+        run: python3 basim/plan.py girdi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: girdi
+          path: girdi/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  bas:
+    needs: plan
+    name: ${{ matrix.is.ad }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        is: ${{ fromJSON(needs.plan.outputs.isler) }}
+    env:
+      ID: ${{ matrix.is.id }}
+      TUR: ${{ matrix.is.tur }}
+      N: ${{ matrix.is.n }}
+      A: ${{ matrix.is.a }}
+      B: ${{ matrix.is.b }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            public
+            hat
+            basim
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: girdi
+          path: ${{ runner.temp }}/girdi
+      - name: Paketler + Chrome
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          npx remotion browser ensure
+      - name: Bas
+        run: |
+          set -euo pipefail
+          [[ "$ID" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]] || { echo "::error::geçersiz kimlik"; exit 1; }
+          G="$RUNNER_TEMP/girdi"
+          mkdir -p out/hat public/ses public/muzik "cikti/$ID"
+          cp "$G/out/hat/$ID.props.json" out/hat/
+          cp "$G/public/ses/$ID.wav" public/ses/
+          cp "$G/public/muzik/$ID.wav" public/muzik/
+          npx remotion bundle src/index.ts --out-dir out/paket --log=error
+          P="--props=out/hat/$ID.props.json --timeout=120000 --log=error"
+          T0=$(date +%s)
+          case "$TUR" in
+            parca) npx remotion render out/paket Uretim3D "cikti/$ID/p-$N.mp4" $P --frames="$A-$B" --gl=swangle --codec=h264 --crf=18 --muted ;;
+            ses)   npx remotion render out/paket Uretim3D "cikti/$ID/ses.wav" $P --gl=swangle --codec=wav ;;
+            tam)   npx remotion render out/paket Hat "cikti/$ID/tam.mp4" $P --codec=h264 --crf=22 ;;
+            *)     echo "::error::bilinmeyen iş türü"; exit 1 ;;
+          esac
+          echo "$(( $(date +%s) - T0 )) sn" | tee "cikti/$ID/sure-$TUR-$N.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cikti-${{ matrix.is.id }}-${{ matrix.is.tur }}-${{ matrix.is.n }}
+          path: cikti/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  bitir:
+    needs: [plan, bas]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EK: ${{ needs.plan.outputs.ek }}
+      VIDEOLAR: ${{ needs.plan.outputs.videolar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: basim
+      - name: apt paket önbelleği
+        uses: actions/cache@v4
+        with:
+          path: ~/apt-arsiv
+          key: apt-${{ runner.os }}-ffmpeg-v1
+      - name: ffmpeg
+        timeout-minutes: 10
+        run: bash basim/ffmpeg.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cikti-*
+          path: parca
+          merge-multiple: true
+      - name: Birleştir + ses + kareler
+        id: bitir
+        run: python3 basim/bitir.py parca son
+      - name: Sürüm (release)
+        run: |
+          set -euo pipefail
+          TAG="is-$EK"
+          echo "Basım: ${{ steps.bitir.outputs.tamam }} video hazır, ${{ steps.bitir.outputs.eksik }} eksik. Ayrıntı: sonuc.json" > "$RUNNER_TEMP/not.md"
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" son/* -R "$GITHUB_REPOSITORY" --clobber
+          else
+            # taslak olarak yüklenir, sonra yayınlanır: dışarıdan bakan sürümü yarım görmez (sonuc.json = bitti işareti)
+            gh release create "$TAG" son/* -R "$GITHUB_REPOSITORY" --draft --target main --title "$TAG" --notes-file "$RUNNER_TEMP/not.md"
+            gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --draft=false
+          fi
+      - name: Eski sürümleri ve dalları temizle (3 günden eski)
+        continue-on-error: true
+        run: |
+          ESIK=$(date -u -d '-3 days' +%Y-%m-%dT%H:%M:%SZ)
+          gh release list -R "$GITHUB_REPOSITORY" -L 200 --json tagName,createdAt \
+            --jq ".[] | select(.tagName | startswith(\"is-\")) | select(.createdAt < \"$ESIK\") | .tagName" |
+          while read -r t; do gh release delete "$t" -R "$GITHUB_REPOSITORY" -y --cleanup-tag && echo "silindi: $t"; done
+          gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" --paginate --jq '.[].name | select(startswith("is/"))' |
+          while read -r d; do
+            [ "$d" = "is/$EK" ] && continue
+            t=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$d&per_page=1" --jq '.[0].commit.committer.date')
+            if [[ "$t" < "$ESIK" ]]; then gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$d" && echo "silindi: $d"; fi
+          done
+      - name: Dalı sil (hepsi basıldıysa)
+        run: |
+          if [ "${{ steps.bitir.outputs.eksik }}" != "0" ]; then
+            echo "::error::${{ steps.bitir.outputs.eksik }} video basılamadı; dal incelemek için kalıyor (3 gün sonra silinir)"; exit 1
+          fi
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/is/$EK"

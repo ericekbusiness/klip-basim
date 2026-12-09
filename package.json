@@ -1,0 +1,24 @@
+{
+  "name": "klip-kurgu",
+  "private": true,
+  "description": "Klip Fabrikası — Remotion ile dikey viral klip kurgusu (başlık bandı, kelime kelime altyazı, punch zoom, efekt sesi, emoji)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts ViralKlip"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.543",
+    "@remotion/google-fonts": "4.0.543",
+    "@remotion/three": "4.0.543",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.543",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}
