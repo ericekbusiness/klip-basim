@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ffmpeg kurulumu (apt, ~/apt-arsiv önbelleğiyle; ayna takılırsa 3 deneme).
-# 10 Ara 2026: ubuntu-26.04 imajı 20261207.23.1'de apt kaynaklarında Ubuntu arşivi YOK (yalnız packages.microsoft.com)
-# → "Unable to locate package ffmpeg". ffmpeg aday değilse Ubuntu arşivi kaynak olarak eklenir.
+# 10 Ara 2026: ubuntu-26.04 (20261207.23.1) bir koşuda apt yansı listesini okumadı, yalnız packages.microsoft.com geldi
+# → "Unable to locate package ffmpeg" (aralıklı; aynı imaj başka koşuda sağlam). ffmpeg aday değilse Ubuntu arşivi eklenir.
 set -uo pipefail
 command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null && { ffmpeg -hide_banner -version | head -1; exit 0; }
 mkdir -p ~/apt-arsiv/partial
