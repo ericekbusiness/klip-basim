@@ -22,8 +22,8 @@ const EKRAN_Y: Record<string, number> = { ikon: 770, damga: 760, soru: 770, sayi
 export const nesneY = (tur: string) => EKRAN_Y[tur] ?? 770
 const ODAK_Y = KAIDE_Y + 0.85
 export const LISTE_ARA = 2.5
-export const KARSI_X = 0.95
-export const KARSI_DX = 330   // karşılaştırma nesnelerinin ekrandaki yatay uzaklığı (px, ortadan)
+export const KARSI_X = 0.9
+export const KARSI_DX = 275   // karşılaştırma nesnelerinin ekrandaki yatay uzaklığı (px, ortadan) — KARSI_X ve karsi kamera uzaklığıyla birlikte değişir
 
 // kamera hareket çeşitleri (sahne sırasına göre döner): açı a (rad), uzaklık r, odağa göre yükseklik y
 const CESIT = [
@@ -44,7 +44,8 @@ function sahnePoz(s: HatSahne, i: number, lt: number, dur: number, a: A): Poz {
   const u = yumus(lt / Math.max(dur, 2.5))
   const off = 960 - nesneY(s.tur)
   const yer = (F: V3, ang: number, r: number, y: number): Poz => ({ p: [F[0] + Math.sin(ang) * r, F[1] + y, F[2] + Math.cos(ang) * r], h: F, off })
-  if (s.tur === 'karsi') return yer([X, ODAK_Y - 0.2, 0], -0.06 + 0.12 * u, 6.1 - 0.4 * u, 0.55 - 0.2 * u)
+  // karsi: kaideler kenardan taşmasın (10 Ara: 6,1→5,7'de kaide ekran dışına çıkıyordu) — kamera geride, nesne biraz büyük
+  if (s.tur === 'karsi') return yer([X, ODAK_Y - 0.2, 0], -0.06 + 0.12 * u, 6.9 - 0.3 * u, 0.6 - 0.2 * u)
   if (s.tur === 'liste') {
     const n = Math.min(3, s.maddeler?.length ?? 0) || 1
     const tz = listeZamanlari(s, a)
@@ -195,8 +196,8 @@ const Istasyon: React.FC<{ i: number; s: HatSahne; lt: number; a: A; d: Dunya; v
     const pr = yay(lt, Math.max(bas + 0.2, sag.kelime ? a(sag.kelime, 1.6) : 1.6))
     icerik = (
       <>
-        <Kaideli d={d} v={v} x={-KARSI_X} s={0.66} ad={sol.ikon} giris={pl} t={t} ek={1.25} />
-        <Kaideli d={d} v={v} x={KARSI_X} s={0.66} ad={sag.ikon} giris={pr} t={t + 1.3} ek={1.25} />
+        <Kaideli d={d} v={v} x={-KARSI_X} s={0.66} ad={sol.ikon} giris={pl} t={t} ek={1.38} />
+        <Kaideli d={d} v={v} x={KARSI_X} s={0.66} ad={sag.ikon} giris={pr} t={t + 1.3} ek={1.38} />
         <group position={[0, 1.25, 0.2]} scale={Math.max(0.001, yay(lt, bas + 0.1, true))}>
           <Hale c={v} s={1.6} o={0.55} />
         </group>
