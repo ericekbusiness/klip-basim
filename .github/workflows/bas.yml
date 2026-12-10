@@ -2,7 +2,8 @@
 # İş, "is/<ek>" dalı olarak gelir (is/is.json + is/hat/*.props.json + is/ses/*.flac + is/muzik/*.flac; biçim: basim/plan.py).
 #   plan   → girdileri doğrular, flac → wav, basım matrisini çıkarır
 #   bas    → 3D: kare aralıkları paralel (--gl=swangle) + ayrı ses işi · 2B: tek iş
-#   bitir  → birleştir, ses −14 LUFS, ≤ 12 MB, 4 kare → "is-<ek>" sürümü (release) · hepsi basıldıysa dal silinir
+#   bitir  → video başına (paralel): birleştir, ses −14 LUFS, ≤ 12 MB, 4 kare
+#   yayinla→ sonuc.json + "is-<ek>" sürümü (release; taslak → yayın) · hepsi basıldıysa dal silinir · 3 günden eskiler silinir
 # Elle yeniden koşturmak: gh workflow run bas.yml --ref is/<ek>
 name: Basım
 
@@ -122,14 +123,15 @@ jobs:
   bitir:
     needs: [plan, bas]
     if: always() && needs.plan.result == 'success'
+    name: bitir ${{ matrix.v.id }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    permissions:
-      contents: write
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        v: ${{ fromJSON(needs.plan.outputs.videolar) }}
     env:
-      GH_TOKEN: ${{ github.token }}
-      EK: ${{ needs.plan.outputs.ek }}
-      VIDEOLAR: ${{ needs.plan.outputs.videolar }}
+      VIDEOLAR: ${{ toJSON(matrix.v) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -145,13 +147,47 @@ jobs:
         timeout-minutes: 10
         run: bash basim/ffmpeg.sh
       - uses: actions/download-artifact@v4
+        continue-on-error: true   # parçaların hepsi düştüyse bitir.py "hata" yazar
         with:
-          pattern: cikti-*
+          pattern: cikti-${{ matrix.v.id }}-*
           path: parca
           merge-multiple: true
       - name: Birleştir + ses + kareler
+        run: python3 basim/bitir.py video parca son
+      - uses: actions/upload-artifact@v4
+        with:
+          name: son-${{ matrix.v.id }}
+          path: son/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  yayinla:
+    needs: [plan, bitir]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EK: ${{ needs.plan.outputs.ek }}
+      VIDEOLAR: ${{ needs.plan.outputs.videolar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: basim
+      - uses: actions/download-artifact@v4
+        continue-on-error: true   # hiçbir video bitmediyse de sonuc.json yayınlanır (karşı taraf beklemeden yedeğe geçer)
+        with:
+          pattern: son-*
+          path: son
+          merge-multiple: true
+      - name: Sonuç
         id: bitir
-        run: python3 basim/bitir.py parca son
+        run: mkdir -p son && python3 basim/bitir.py topla son
       - name: Sürüm (release)
         run: |
           set -euo pipefail
