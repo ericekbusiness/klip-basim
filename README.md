@@ -9,6 +9,7 @@ Burada **yalnız basım kodu** var; senaryo, seslendirme ve yayın başka yerde 
 | `.github/workflows/bas.yml` | `is/**` dalına gelen işi basar ve sonucu `is-<ek>` sürümüne (release) koyar. |
 | `basim/` | Plan (girdi doğrulama, parçalara bölme) ve bitirme (birleştirme, ses, boyut, kareler) betikleri. |
 | `hat/kareler3d.mjs` | 3D önizleme kareleri (sessiz, tek tek). |
+| `klip/`, `.github/workflows/klip.yml` | Viral kesit basımı (`ViralKlip`): iş kuyruğundan alır, basar, geri yükler. |
 
 ## Akış
 
@@ -22,7 +23,8 @@ Burada **yalnız basım kodu** var; senaryo, seslendirme ve yayın başka yerde 
    Sonuç `is-<ek>` sürümüne yüklenir (`<id>.mp4`, `<id>-<p>.jpg`, `sonuc.json`). Bütün videolar basıldıysa dal silinir.
    3 günden eski sürümler ve dallar kendiliğinden silinir.
 
-Gizli anahtar kullanılmaz. İş akışı yalnız kendi `GITHUB_TOKEN`'ını kullanır (`contents: write` yalnız bitirme işinde).
+`bas.yml` gizli anahtar kullanmaz: yalnız kendi `GITHUB_TOKEN`'ını kullanır (`contents: write` yalnız bitirme işinde).
+`klip.yml` tek bir dar anahtar kullanır (`KF_BASIM_ANAHTARI`): yalnız iş kuyruğunun `/api/basim/*` uçlarına erişir; girdi ve çıktı imzalı, süreli bağlantılarla taşınır.
 
 ## Künye
 

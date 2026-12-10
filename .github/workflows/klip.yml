@@ -1,0 +1,57 @@
+# Klip basımı — viral kesitleri (1080×1920) Remotion "ViralKlip" kompozisyonuyla basar.
+# İşler bir panelin /api/basim/* uçlarından gelir: iş al → girdiyi imzalı bağlantıdan indir → bas → imzalı bağlantıya yükle → "bitti".
+# Depo anahtarı yok. Tek gizli değer KF_BASIM_ANAHTARI: yalnız /api/basim/* (iş kuyruğu); başka hiçbir yere erişmez.
+# Tetik: iş bırakan sunucu workflow_dispatch ile başlatır; zamanlama yalnız yedek (GitHub zamanlamayı geciktirebilir).
+name: Klip basımı
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */3 * * *'
+
+concurrency:
+  group: klip
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  bas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      KF_PANEL: https://viral-kesit.pages.dev
+      KF_BASIM_ANAHTARI: ${{ secrets.KF_BASIM_ANAHTARI }}
+    steps:
+      - name: Sırada iş var mı
+        id: yokla
+        run: |
+          n=$(curl -fsS --max-time 30 -H "Authorization: Bearer $KF_BASIM_ANAHTARI" "$KF_PANEL/api/basim/sayi" | python3 -c 'import json,sys; print(json.load(sys.stdin)["bekleyen"])')
+          echo "bekleyen=$n" >> "$GITHUB_OUTPUT"
+          echo "Sırada $n basım işi"
+
+      - uses: actions/checkout@v4
+        if: steps.yokla.outputs.bekleyen != '0'
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        if: steps.yokla.outputs.bekleyen != '0'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Kurulum
+        if: steps.yokla.outputs.bekleyen != '0'
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          npx remotion browser ensure
+
+      - name: Bas
+        if: steps.yokla.outputs.bekleyen != '0'
+        env:
+          KF_KOK: ${{ github.workspace }}
+          KF_GIRIS: klip/index.ts
+        run: node klip/basim.mjs
